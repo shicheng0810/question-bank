@@ -679,13 +679,20 @@ if(fresh(p,15000)&&typeof p.src==="string"&&typeof p.index==="string"&&typeof p.
       return String(s).replace(/,\s*([\]}])/g, "$1");
     }
 
-    function coerceBankArray(parsed){
+    function coerceBankArray(parsed, nested){
       if (Array.isArray(parsed)) return parsed;
       if (parsed && typeof parsed === "object"){
         var keys = ["questions","bank","items","data","records","list","banks"];
         for (var i = 0; i < keys.length; i++){ if (Array.isArray(parsed[keys[i]])) return parsed[keys[i]]; }
         // 兜底：取「第一个元素是对象」的数组（避免取到 tags 之类的元数据字符串数组）
         for (var k in parsed){ var v = parsed[k]; if (Array.isArray(v) && v.length && v[0] && typeof v[0] === "object") return v; }
+        // 再往里找一层：本站「导出 / 接口返回」是 {ok, bank:{id, title, questions:[…]}}，外层没有数组。只看上面那几个包装键，只下探一层
+        if (!nested){
+          for (var j = 0; j < keys.length; j++){
+            var inner = parsed[keys[j]];
+            if (inner && typeof inner === "object" && !Array.isArray(inner)){ var got = coerceBankArray(inner, true); if (got) return got; }
+          }
+        }
       }
       return null;
     }
