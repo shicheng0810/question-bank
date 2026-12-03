@@ -283,7 +283,12 @@
     ],
     "answer": 0,
     "source": [
-      "AMT241 – Homework – AIS 1b – Q11"
+      "AMT241 – Homework – AIS 1b – Q11",
+      "AMT241 – Quiz – AIS – Q2"
+    ],
+    "banks": [
+      "hw_241_ais",
+      "quiz_241_ais"
     ]
   },
   {
@@ -704,19 +709,6 @@
     "answer": 2,
     "source": [
       "AMT241 – Quiz – AIS – Q1"
-    ]
-  },
-  {
-    "id": "quiz_241_ais-2",
-    "question": "The maximum altitude loss permitted during an unpressurized aircraft instrument static pressure system integrity check is",
-    "choices": [
-      "200 feet in 1 minute.",
-      "50 feet in 1 minute.",
-      "100 feet in 1 minute."
-    ],
-    "answer": 2,
-    "source": [
-      "AMT241 – Quiz – AIS – Q2"
     ]
   },
   {
