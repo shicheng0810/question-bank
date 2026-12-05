@@ -579,15 +579,19 @@
       .status{padding:14px 8px 14px 14px; gap:12px}
       .foot-bar{gap:12px 18px; margin:48px 0 32px}
       .foot-bar .sp{display:none}
-      .qb-ov, .acct-ov{align-items:flex-end; justify-content:stretch; padding:0; background:var(--aux-scrim); -webkit-backdrop-filter:blur(10px) saturate(140%); backdrop-filter:blur(10px) saturate(140%)}
-      .qb-card, .dlg, .acct-card{width:100%; max-height:calc(100vh - 40px); border-radius:22px 22px 0 0; padding:8px 16px max(20px, env(safe-area-inset-bottom))}
-      .grabber{display:block; width:36px; height:5px; border-radius:99px; background:var(--hairline-strong); margin:0 auto 14px}
+      .qb-ov, .acct-ov{align-items:flex-end; justify-content:stretch; padding:0; background:var(--aux-scrim); -webkit-backdrop-filter:blur(10px) saturate(140%); backdrop-filter:blur(10px) saturate(140%); touch-action:none}
+      .qb-card, .dlg, .acct-card{width:100%; max-height:calc(100% - 40px); border-radius:22px 22px 0 0; padding:8px 16px max(20px, env(safe-area-inset-bottom))}
+      .grabber, .qb-card .row, .menu-who, .dlg-head{position:sticky; z-index:2; touch-action:none}
+      .grabber{display:block; top:0; padding-bottom:14px}
+      .grabber::before{content:""; display:block; width:36px; height:5px; border-radius:99px; background:var(--hairline-strong); margin:0 auto}
+      .grabber::after{content:""; position:absolute; z-index:-1; inset:-28px -28px 0; background:var(--aux-float-bg)}
+      .qb-card .row, .menu-who, .dlg-head{top:19px; background:var(--aux-float-bg); box-shadow:-28px 0 var(--aux-float-bg), 28px 0 var(--aux-float-bg)}
       .qb-acts .qb-btn, .dlg-foot .btn{height:48px; flex:1}
       .qb-acts .spacer, .dlg-foot .sp, .dlg-foot .hide-m{display:none}
       .mi{min-height:48px; font-size:16px}
       .qb-toast{bottom:max(20px, env(safe-area-inset-bottom))}
       textarea.field{font-size:16px; height:152px}
-      .coffee-card .qb-x{top:10px; right:10px}
+      .coffee-card .qb-x{position:sticky; top:2px; right:auto; margin:-17px -6px -23px auto; background:var(--aux-float-bg)}
       .coffee-tier{min-height:88px}
       .barista,.barista svg{width:64px; height:64px}
       .fx-done .qb-btn{width:100%; height:48px}
