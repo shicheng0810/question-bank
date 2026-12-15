@@ -159,7 +159,12 @@
     .resume-top > div{min-width:0}
     .resume-top .label{font-size:13px; color:var(--text-2); font-weight:500}
     .resume-top .title{font:600 19px/1.25 var(--font-display); letter-spacing:-.02em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-    .resume-top .btn{margin-left:auto}
+    .resume-top .btn{margin-left:auto;min-height:44px;height:auto;white-space:normal;text-align:center;line-height:1.25;padding:8px 16px;flex-shrink:0;max-width:48%}
+    @media(max-width:600px){
+      .resume-top{flex-wrap:wrap}
+      .resume-top > div{flex:1}
+      .resume-top .btn{width:100%;max-width:none}
+    }
     .resume-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:20px 0 18px}
     .stat{background:var(--surface-2); border-radius:12px; padding:12px 14px; min-width:0}
     .stat b{display:block; font:600 22px/1.1 var(--font-display); letter-spacing:-.02em; font-variant-numeric:tabular-nums}
