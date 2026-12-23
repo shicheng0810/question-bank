@@ -53,6 +53,13 @@ try{window.sessionStorage.removeItem("qb_pre");}catch(e){}
 var p=obj(raw);
 if(fresh(p,15000)&&typeof p.src==="string"&&typeof p.index==="string"&&typeof p.bank==="string"&&p.index.length+p.bank.length<=2000000&&p.id===id)H.pre=p;
 }
+window.addEventListener("pageswap",function(e){
+var v=e.viewTransition,u=e.activation&&e.activation.entry.url;
+if(v&&u&&/\/(local|format(-ielts)?)(\.html)?$/.test(new URL(u).pathname)){
+v.ready.catch(function(x){if(x.name!=="AbortError")throw x;});
+v.skipTransition();
+}
+});
 }catch(e){}
 })();
 </script>
@@ -153,7 +160,7 @@ if(fresh(p,15000)&&typeof p.src==="string"&&typeof p.index==="string"&&typeof p.
 <section class="area first" id="cat-general" data-area="general" aria-labelledby="h-general">
 <div class="area-head"><h3 id="h-general"><span data-i18n="cat_general">General</span></h3><span class="sub" data-i18n-v="general_sub" data-v='{&quot;c&quot;:&quot;@cat_general&quot;}'>General 1 · 2 · 3 in one bank</span></div>
 <div class="banks">
-<a class="bank wide" href="player.html?bank=general" data-bank-id="general" data-src="banks/light/general.json" data-testid="bank-card">
+<a class="bank wide" href="player.html?bank=general" data-bank-id="general" data-src="banks/light/general.json" tabindex="0" data-testid="bank-card">
 <span class="tile t6"><svg aria-hidden="true"><use href="#i-book"/></svg></span>
 <div class="body">
 <h3>General Question Banks</h3>
@@ -170,7 +177,7 @@ if(fresh(p,15000)&&typeof p.src==="string"&&typeof p.index==="string"&&typeof p.
 <div class="area-head"><h3 id="h-airframe"><span data-i18n="cat_airframe">Airframe</span></h3><span class="sub" data-i18n-v="banks_count" data-v='{&quot;b&quot;:13,&quot;n&quot;:827}'>13 banks · 827 questions</span><a class="all" href="player.html?bank=all-banks&amp;scope=airframe"><span data-i18n-v="practice_all_n" data-v='{&quot;n&quot;:827}'>Practice all 827</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 <div class="term-head"><h4 data-i18n-v="term_name" data-v='{&quot;c&quot;:&quot;@cat_airframe&quot;,&quot;t&quot;:1}'>Airframe 1</h4><span class="sub" data-i18n-v="count" data-v='{&quot;n&quot;:141}'>141 questions</span><a class="all" href="player.html?bank=all-banks&amp;scope=airframe-1"><span class="l-long" data-i18n-v="practice_term" data-v='{&quot;c&quot;:&quot;@cat_airframe&quot;,&quot;t&quot;:1}'>Practice Airframe 1</span><span class="l-short" data-i18n="practice_short">Practice</span></a></div>
 <div class="banks">
-<a class="bank" href="player.html?bank=205-finishes" data-bank-id="205-finishes" data-src="banks/205-finishes.json" data-testid="bank-card">
+<a class="bank" href="player.html?bank=205-finishes" data-bank-id="205-finishes" data-src="banks/205-finishes.json" tabindex="0" data-testid="bank-card">
 <span class="tile t4"><svg aria-hidden="true"><use href="#i-drop"/></svg></span>
 <div class="body">
 <h3>Finishes</h3>
@@ -181,7 +188,7 @@ if(fresh(p,15000)&&typeof p.src==="string"&&typeof p.index==="string"&&typeof p.
 <span class="badge" hidden></span>
 <svg class="go" aria-hidden="true"><use href="#i-chev"/></svg>
 </a>
-<a class="bank" href="player.html?bank=215-helicopter" data-bank-id="215-helicopter" data-src="banks/215-helicopter.json" data-testid="bank-card">
+<a class="bank" href="player.html?bank=215-helicopter" data-bank-id="215-helicopter" data-src="banks/215-helicopter.json" tabindex="0" data-testid="bank-card">
 <span class="tile t2"><svg aria-hidden="true"><use href="#i-rotor"/></svg></span>
 <div class="body">
 <h3>Helicopter</h3>
@@ -195,7 +202,7 @@ if(fresh(p,15000)&&typeof p.src==="string"&&typeof p.index==="string"&&typeof p.
 </div>
 <div class="term-head"><h4 data-i18n-v="term_name" data-v='{&quot;c&quot;:&quot;@cat_airframe&quot;,&quot;t&quot;:2}'>Airframe 2</h4><span class="sub" data-i18n-v="count" data-v='{&quot;n&quot;:404}'>404 questions</span><a class="all" href="player.html?bank=all-banks&amp;scope=airframe-2"><span class="l-long" data-i18n-v="practice_term" data-v='{&quot;c&quot;:&quot;@cat_airframe&quot;,&quot;t&quot;:2}'>Practice Airframe 2</span><span class="l-short" data-i18n="practice_short">Practice</span></a></div>
 <div class="banks">
-<a class="bank" href="player.html?bank=239-airframe-elec" data-bank-id="239-airframe-elec" data-src="banks/light/239-airframe-elec.json" data-testid="bank-card">
+<a class="bank" href="player.html?bank=239-airframe-elec" data-bank-id="239-airframe-elec" data-src="banks/light/239-airframe-elec.json" tabindex="0" data-testid="bank-card">
 <span class="tile t2"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>
 <div class="body">
 <h3>Aircraft Electrical</h3>
@@ -206,7 +213,7 @@ if(fresh(p,15000)&&typeof p.src==="string"&&typeof p.index==="string"&&typeof p.
 <span class="badge" hidden></span>
 <svg class="go" aria-hidden="true"><use href="#i-chev"/></svg>
 </a>
-<a class="bank" href="player.html?bank=201-composite" data-bank-id="201-composite" data-src="banks/201-composite.json" data-testid="bank-card">
+<a class="bank" href="player.html?bank=201-composite" data-bank-id="201-composite" data-src="banks/201-composite.json" tabindex="0" data-testid="bank-card">
 <span class="tile t3"><svg aria-hidden="true"><use href="#i-hex"/></svg></span>
 <div class="body">
 <h3>Composite</h3>
@@ -217,7 +224,7 @@ if(fresh(p,15000)&&typeof p.src==="string"&&typeof p.index==="string"&&typeof p.
 <span class="badge" hidden></span>
 <svg class="go" aria-hidden="true"><use href="#i-chev"/></svg>
 </a>
-<a class="bank" href="player.html?bank=211-sheet-metal" data-bank-id="211-sheet-metal" data-src="banks/light/211-sheet-metal.json" data-testid="bank-card">
+<a class="bank" href="player.html?bank=211-sheet-metal" data-bank-id="211-sheet-metal" data-src="banks/light/211-sheet-metal.json" tabindex="0" data-testid="bank-card">
 <span class="tile t1"><svg aria-hidden="true"><use href="#i-rivet"/></svg></span>
 <div class="body">
 <h3>Sheet Metal</h3>
@@ -228,7 +235,7 @@ if(fresh(p,15000)&&typeof p.src==="string"&&typeof p.index==="string"&&typeof p.
 <span class="badge" hidden></span>
 <svg class="go" aria-hidden="true"><use href="#i-chev"/></svg>
 </a>
-<a class="bank" href="player.html?bank=231-ice-rain" data-bank-id="231-ice-rain" data-src="banks/231-ice-rain.json" data-testid="bank-card">
+<a class="bank" href="player.html?bank=231-ice-rain" data-bank-id="231-ice-rain" data-src="banks/231-ice-rain.json" tabindex="0" data-testid="bank-card">
 <span class="tile t4"><svg aria-hidden="true"><use href="#i-snow"/></svg></span>
 <div class="body">
 <h3>Ice and Rain Protection</h3>
@@ -239,7 +246,7 @@ if(fresh(p,15000)&&typeof p.src==="string"&&typeof p.index==="string"&&typeof p.
 <span class="badge" hidden></span>
 <svg class="go" aria-hidden="true"><use href="#i-chev"/></svg>
 </a>
-<a class="bank" href="player.html?bank=231-fire-pos-warning" data-bank-id="231-fire-pos-warning" data-src="banks/231-fire-pos-warning.json" data-testid="bank-card">
+<a class="bank" href="player.html?bank=231-fire-pos-warning" data-bank-id="231-fire-pos-warning" data-src="banks/231-fire-pos-warning.json" tabindex="0" data-testid="bank-card">
 <span class="tile t5"><svg aria-hidden="true"><use href="#i-flame"/></svg></span>
 <div class="body">
 <h3>Fire Prot/Pos &amp; Warning</h3>
@@ -253,7 +260,7 @@ if(fresh(p,15000)&&typeof p.src==="string"&&typeof p.index==="string"&&typeof p.
 </div>
 <div class="term-head"><h4 data-i18n-v="term_name" data-v='{&quot;c&quot;:&quot;@cat_airframe&quot;,&quot;t&quot;:3}'>Airframe 3</h4><span class="sub" data-i18n-v="count" data-v='{&quot;n&quot;:282}'>282 questions</span><a class="all" href="player.html?bank=all-banks&amp;scope=airframe-3"><span class="l-long" data-i18n-v="practice_term" data-v='{&quot;c&quot;:&quot;@cat_airframe&quot;,&quot;t&quot;:3}'>Practice Airframe 3</span><span class="l-short" data-i18n="practice_short">Practice</span></a></div>
 <div class="banks">
-<a class="bank" href="player.html?bank=223-hydraulics-pneumatics" data-bank-id="223-hydraulics-pneumatics" data-src="banks/light/223-hydraulics-pneumatics.json" data-testid="bank-card">
+<a class="bank" href="player.html?bank=223-hydraulics-pneumatics" data-bank-id="223-hydraulics-pneumatics" data-src="banks/light/223-hydraulics-pneumatics.json" tabindex="0" data-testid="bank-card">
 <span class="tile t3"><svg aria-hidden="true"><use href="#i-drop"/></svg></span>
 <div class="body">
 <h3>Hydraulics &amp; Pneumatics</h3>
@@ -264,7 +271,7 @@ if(fresh(p,15000)&&typeof p.src==="string"&&typeof p.index==="string"&&typeof p.
 <span class="badge" hidden></span>
 <svg class="go" aria-hidden="true"><use href="#i-chev"/></svg>
 </a>
-<a class="bank" href="player.html?bank=241-instrument-systems" data-bank-id="241-instrument-systems" data-src="banks/241-instrument-systems.json" data-testid="bank-card">
+<a class="bank" href="player.html?bank=241-instrument-systems" data-bank-id="241-instrument-systems" data-src="banks/241-instrument-systems.json" tabindex="0" data-testid="bank-card">
 <span class="tile t1"><svg aria-hidden="true"><use href="#i-gauge"/></svg></span>
 <div class="body">
 <h3>Instrument Systems</h3>
@@ -275,7 +282,7 @@ if(fresh(p,15000)&&typeof p.src==="string"&&typeof p.index==="string"&&typeof p.
 <span class="badge" hidden></span>
 <svg class="go" aria-hidden="true"><use href="#i-chev"/></svg>
 </a>
-<a class="bank" href="player.html?bank=207-welding" data-bank-id="207-welding" data-src="banks/207-welding.json" data-testid="bank-card">
+<a class="bank" href="player.html?bank=207-welding" data-bank-id="207-welding" data-src="banks/207-welding.json" tabindex="0" data-testid="bank-card">
 <span class="tile t1"><svg aria-hidden="true"><use href="#i-flame"/></svg></span>
 <div class="body">
 <h3>Welding</h3>
@@ -286,7 +293,7 @@ if(fresh(p,15000)&&typeof p.src==="string"&&typeof p.index==="string"&&typeof p.
 <span class="badge" hidden></span>
 <svg class="go" aria-hidden="true"><use href="#i-chev"/></svg>
 </a>
-<a class="bank" href="player.html?bank=223-landing-gear" data-bank-id="223-landing-gear" data-src="banks/223-landing-gear.json" data-testid="bank-card">
+<a class="bank" href="player.html?bank=223-landing-gear" data-bank-id="223-landing-gear" data-src="banks/223-landing-gear.json" tabindex="0" data-testid="bank-card">
 <span class="tile t2"><svg aria-hidden="true"><use href="#i-landing-gear"/></svg></span>
 <div class="body">
 <h3>Landing Gear</h3>
@@ -297,7 +304,7 @@ if(fresh(p,15000)&&typeof p.src==="string"&&typeof p.index==="string"&&typeof p.
 <span class="badge" hidden></span>
 <svg class="go" aria-hidden="true"><use href="#i-chev"/></svg>
 </a>
-<a class="bank" href="player.html?bank=245-cabin-environment" data-bank-id="245-cabin-environment" data-src="banks/245-cabin-environment.json" data-testid="bank-card">
+<a class="bank" href="player.html?bank=245-cabin-environment" data-bank-id="245-cabin-environment" data-src="banks/245-cabin-environment.json" tabindex="0" data-testid="bank-card">
 <span class="tile t4"><svg aria-hidden="true"><use href="#i-cabin-air"/></svg></span>
 <div class="body">
 <h3>Cabin Environment</h3>
@@ -308,7 +315,7 @@ if(fresh(p,15000)&&typeof p.src==="string"&&typeof p.index==="string"&&typeof p.
 <span class="badge" hidden></span>
 <svg class="go" aria-hidden="true"><use href="#i-chev"/></svg>
 </a>
-<a class="bank" href="player.html?bank=221-airframe-inspection" data-bank-id="221-airframe-inspection" data-src="banks/221-airframe-inspection.json" data-testid="bank-card">
+<a class="bank" href="player.html?bank=221-airframe-inspection" data-bank-id="221-airframe-inspection" data-src="banks/221-airframe-inspection.json" tabindex="0" data-testid="bank-card">
 <span class="tile t5"><svg aria-hidden="true"><use href="#i-inspection"/></svg></span>
 <div class="body">
 <h3>Airframe Inspection</h3>
@@ -327,7 +334,7 @@ if(fresh(p,15000)&&typeof p.src==="string"&&typeof p.index==="string"&&typeof p.
 </section>
 <div class="sec-head mix"><h2 data-i18n="mix_title">Mix across categories</h2></div>
 <div class="banks merge-row">
-<a class="bank feature" href="player.html?bank=all-banks" data-bank-id="all-banks" data-testid="bank-card">
+<a class="bank feature" href="player.html?bank=all-banks" data-bank-id="all-banks" tabindex="0" data-testid="bank-card">
 <span class="tile t6"><svg aria-hidden="true"><use href="#i-stack"/></svg></span>
 <div class="body">
 <h3 data-i18n="merged_title">All banks, merged</h3>
